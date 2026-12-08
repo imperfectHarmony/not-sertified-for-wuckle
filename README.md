@@ -125,11 +125,11 @@ Combination perks will usually consume their prerequisite perks, unless marked w
 > Objects will only be dropped if held out. Items in pockets will not be dropped.
 > Base chance can be altered in Config.
 
-~~> **Comboed**~~  
-~~> Taking damage flings you upwards.~~  
-~~> While flung, you have reduced reach, movement speed, and gravity.~~  
-Currently removed. It doesn't fit now that the Core region is out.  
-May be reworked in the future.
+> ~~> **Comboed**~~  
+> ~~> Taking damage flings you upwards.~~  
+> ~~> While flung, you have reduced reach, movement speed, and gravity.~~  
+> Currently removed. It doesn't fit now that the Core region is out.  
+> May be reworked in the future.
 
 > **Osteoporosis**  
 > Maximum stamina reduced.  
