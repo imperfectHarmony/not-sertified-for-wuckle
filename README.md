@@ -156,7 +156,7 @@ Combination perks will usually consume their prerequisite perks, unless marked w
 
 ## Compatibility
 
-- **White Knuckle:** 0.62c
+- **White Knuckle:** 0.70i
 - **BepInEx:** 5.4.2305
 - **CiCi's Trinket & Binding Framework:** 2.2.6
 
