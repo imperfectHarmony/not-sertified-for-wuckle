@@ -1,0 +1,13 @@
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\bin\Debug\netstandard2.1\NefariousWuckleMod.deps.json
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\bin\Debug\netstandard2.1\NefariousWuckleMod.dll
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\bin\Debug\netstandard2.1\NefariousWuckleMod.pdb
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.1\NefariousWuckleMod.csproj.AssemblyReference.cache
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.1\NefariousWuckleMod.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.1\NefariousWuckleMod.AssemblyInfoInputs.cache
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.1\NefariousWuckleMod.AssemblyInfo.cs
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.1\NefariousWuckleMod.csproj.CoreCompileInputs.cache
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.1\NefariousWuckleMod.dll
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.1\NefariousWuckleMod.pdb
+C:\Users\thebe\Downloads\NefariousWuckleMod\NefariousWuckleMod\netstandard2.1\NefariousWuckleMod.deps.json
+C:\Users\thebe\Downloads\NefariousWuckleMod\NefariousWuckleMod\netstandard2.1\NefariousWuckleMod.dll
+C:\Users\thebe\Downloads\NefariousWuckleMod\NefariousWuckleMod\netstandard2.1\NefariousWuckleMod.pdb

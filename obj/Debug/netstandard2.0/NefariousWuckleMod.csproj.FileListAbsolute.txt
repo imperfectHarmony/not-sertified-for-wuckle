@@ -1,0 +1,5 @@
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.0\NefariousWuckleMod.csproj.AssemblyReference.cache
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.0\NefariousWuckleMod.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.0\NefariousWuckleMod.AssemblyInfoInputs.cache
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.0\NefariousWuckleMod.AssemblyInfo.cs
+C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\obj\Debug\netstandard2.0\NefariousWuckleMod.csproj.CoreCompileInputs.cache

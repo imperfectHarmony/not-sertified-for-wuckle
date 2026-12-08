@@ -1,0 +1,131 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>C:\Users\thebe\Downloads\NefariousWuckleMod\NefariousWuckleMod</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+        <HintPath>C:\Users\thebe\AppData\Roaming\com.kesomannen.gale\white-knuckle\profiles\Default\BepInEx\core\BepInEx.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="0Harmony">
+        <HintPath>C:\Users\thebe\AppData\Roaming\com.kesomannen.gale\white-knuckle\profiles\Default\BepInEx\core\0Harmony.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\UnityEngine.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.AudioModule">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\UnityEngine.AudioModule.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.AnimationModule">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\UnityEngine.AnimationModule.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+    
+    <Reference Include="UnityEngine.CoreModule">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.ParticleSystemModule">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\UnityEngine.ParticleSystemModule.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.UIModule">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.UI">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\UnityEngine.UI.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="DOTween">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\DOTween.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Unity.Scenes">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\Unity.Scenes.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Unity.TextMeshPro">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Febucci.TextAnimator.Runtime">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\Febucci.TextAnimator.Runtime.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Febucci.Attributes.Runtime">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\Febucci.Attributes.Runtime.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Febucci.TextAnimator.TMP.Runtime">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\Febucci.TextAnimator.TMP.Runtime.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Assembly-CSharp">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\Assembly-CSharp.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="Assembly-CSharp-firstpass">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\Assembly-CSharp-firstpass.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="ALINE">
+        <HintPath>C:\Program Files (x86)\Steam\steamapps\common\White Knuckle\White Knuckle_Data\Managed\ALINE.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+
+    <Reference Include="TrinketAndBindingFramework">
+        <HintPath>C:\Users\thebe\AppData\Roaming\com.kesomannen.gale\white-knuckle\profiles\Default\BepInEx\plugins\TrinketAndBindingFramework.dll</HintPath>
+        <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CopyToGale" AfterTargets="Build">
+    <Copy
+        SourceFiles="$(TargetPath)"
+        DestinationFiles="C:\Users\thebe\AppData\Roaming\com.kesomannen.gale\white-knuckle\profiles\Default\BepInEx\plugins\NefariousWuckleMod\$(TargetFileName)"
+        SkipUnchangedFiles="true"
+    />
+  </Target>
+
+  <Target Name="ShowBuildTimestamp" BeforeTargets="Build">
+    <Message
+        Importance="high"
+        Text="========================================" />
+    <Message
+        Importance="high"
+        Text="BUILD STARTED: $([System.DateTime]::Now.ToString('yyyy-MM-dd HH:mm:ss'))" />
+    <Message
+        Importance="high"
+        Text="========================================" />
+</Target>
+</Project>

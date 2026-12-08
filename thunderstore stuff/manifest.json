@@ -1,0 +1,10 @@
+{
+  "name": "NefariousWuckleMod",
+  "version_number": "1.3.0",
+  "website_url": "",
+  "description": "CORE UPDATE! Adds a variety of new perks and bindings.",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305",
+    "CiCisMods-CiCisTrinketAndBindingFramework-2.2.6"
+  ]
+}
