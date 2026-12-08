@@ -66,10 +66,9 @@ namespace NefariousWuckleMod.Perks.Experimentals
             perk.title = "The Brink";
             perk.id = "nefariouswucklemod_thebrink_experimental";
             perk.description = """
-                (+) Holding the drop key for each hand will slip into the Delta Periphery.
-                (+) Exposure to peripheral energy may transfigure an existing item or grant a new item.
+                (+) Hold Drop with each hand to reach into <color=#54FFBD><shimmer s=0.1>Periphery Delta.</shimmer></color>
+                (+) Something on the other side may answer with a gift, or a transmutation.
                 <color=#ED4040>(-) Unprotected exposure will temporarily lower all your stats.</color>
-                <color=#ED4040>(-) Overexposure may be <i>lethal.</i></color>
                 """;
             perk.flavorText =
                 "Traversal between worlds is always painful the first time round. And the second, the third...";

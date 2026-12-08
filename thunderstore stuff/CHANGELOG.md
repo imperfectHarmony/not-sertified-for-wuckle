@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+### Miscellaneous
+
+Updated some descriptions
+
 ## 1.3.0
 
 ### Additions
@@ -25,8 +31,7 @@
 
 #### Standard Perks
 
-**Streamlining**
-
+> **Streamlining**  
 > \- No longer stacks to 3  
 > \- Air control buff reduced to 40%.
 
@@ -35,7 +40,7 @@
 > \- Fully automatic firearms should now work with the Flashgun  
 > \- Fixed a bug where automatic fire was far far faster than intended  
 > \- Now reduces movement penalties from Weighed Down  
-> \- Now increases most projectile weapons' magazine size by 50% (old behaviour can be toggled)  
+> \- Now increases most projectile weapons' magazine size by 50% (old ammo conservation behaviour can be toggled in the Config)  
 > \- Removed from Upgrade Consoles; now is a Combination Perk
 
 #### Debuffs

@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 
 namespace NefariousWuckleMod
 {
-    [BepInPlugin("com.NefariousWuckleMod", "Nefarious Wuckle Mod", "1.3.0")]
+    [BepInPlugin("com.NefariousWuckleMod", "Nefarious Wuckle Mod", "1.3.1")]
     [BepInDependency(
         TrinketAndBindingFramework.Plugin.GUID,
         BepInDependency.DependencyFlags.SoftDependency

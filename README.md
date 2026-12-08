@@ -11,7 +11,7 @@ These are probably not very fun. Sorry in advance.
 Feedback is welcome, find me at inkstainsnparchment on Discord.
 
 > _"This mod... kind of sucks. It isn't awful."_  
-> \- random playtester
+> \- random play-tester
 
 This mod uses only vanilla assets, for now.
 
@@ -37,15 +37,17 @@ This mod is still in development. Bugs run amok, as do balance issues. Here be d
 
 > **Polarity Shift**  
 > \+ Hold Jump to invert gravity for a brief period.  
-> \- Fall damage is more lethal.  
-> \- Cannot be cancelled.  
-> Mutually exclusive with Fractal Implant.
+> \+ Double jumps will grant additional charge.  
+> \- Fall damage is more lethal and applies while falling upwards.  
+> \- Inverted gravity drains your stamina.  
+> \- Reduced jump height.  
+> Mutually exclusive with Fractal Implant.  
+> Jumping is disabled while you have charge.
 
 > **The Brink**  
-> \+ Holding the drop key for each hand will let you slip into the Delta Periphery.  
-> \+ Exposure to peripheral energy may transfigure an existing item or grant a new item.  
-> \- Unprotected exposure will temporarily lower all your stats.  
-> \- Overexposure may be _lethal._  
+> \+ Hold Drop with each hand to reach into Periphery Delta.  
+> \+ Something on the other side may answer with a gift, or a transmutation.  
+> \- Unprotected exposure will debuff you temporarily.  
 > Mutually exclusive with Autotomous Skeleton, Autotomous Awakening and Partial Awakening... for now.  
 > Peripheral Binding and Peripheral Dosing will reduce the severity of the debuffs.
 
@@ -97,24 +99,27 @@ Combination perks will usually consume their prerequisite perks, unless marked w
 > \+ Gives you two magazines and a pistol.  
 > \+ Firearms are now fully automatic.  
 > \+ 20% faster firing and reload speed.  
-> \+ Weapons have 50% more rounds per magazine.  
+> \+ Weapons have 50% more rounds per magazine  
+> **OR**  
+> \+ Weapons have a 50% chance not to consume ammunition when fired.  
 > Base chance can be altered in Config.  
 > Weapons which utilise charged shots will not be fully automatic.  
+> Animations will be broken on weapons with increased capacity such as the Flashgun or Crossbow.  
 > Requires Ammo Spiracles(\*) + Heavy Strike / Martial Patch
->
-> **Proprioceptive Drift**
-> \+ Replaces your double jumps with an omnidirectional dash in the direction you are facing.
-> \+ Dashes will redirect ALL momentum.
-> \+ Dashes restore stamina.
-> \- -15% reach.
+
+> **Proprioceptive Drift**  
+> \+ Replaces your double jumps with an omnidirectional forward dash.  
+> \+ Dashes will redirect ALL momentum.  
+> \+ Dashes restore stamina.  
+> \- -15% reach.  
 > Requires Unstoppable Conviction + Rabbit DNA.
 
 ### Debuffs
 
 > **Peripheral Whiplash**  
-> Your sense of time and space reels from unprotected exposure to a Periphery.  
+> Your sense of time and space reels from unprotected Peripheral exposure.
 > Reduces all stats and increases gravity.  
-> Speeds up the Mass.
+> Accelerates the Mass.
 
 ### Bindings
 
@@ -122,14 +127,14 @@ Combination perks will usually consume their prerequisite perks, unless marked w
 > When taking damage, have a chance drop whatever you're holding.  
 > Excludes the Hammer.  
 > Includes flashlights, firearms, flare guns and artifacts.  
-> Objects will only be dropped if held out. Items in pockets will not be dropped.
+> Objects will only be dropped if held out. Items in pockets will not be dropped.  
 > Base chance can be altered in Config.
 
-~~> **Comboed** ~~  
-~~> Taking damage flings you upwards. ~~  
-~~> While flung, you have reduced reach, movement speed, and gravity. ~~  
-Currently removed. It doesn't fit now that the Core region is out.  
-May be reworked in the future.
+> ~~**Comboed**~~  
+> ~~Taking damage flings you upwards.~~  
+> ~~While flung, you have reduced reach, movement speed, and gravity.~~  
+> Currently removed. It doesn't fit now that the Core region is out.  
+> May be reworked in the future.
 
 > **Osteoporosis**  
 > Maximum stamina reduced.  
