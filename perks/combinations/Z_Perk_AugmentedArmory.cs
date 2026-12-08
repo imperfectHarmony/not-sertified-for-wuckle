@@ -40,7 +40,7 @@ namespace NefariousWuckleMod.Perks.Combinations
                     (+) Gives you two magazines and a pistol.
                     (+) Firearms are now fully automatic.  
                     (+) {rambo_animspeed%}% faster reload speed.
-                    (+) {rambo_chance%}% chance to conserve ammunition.
+                    (+) Weapons have a {rambo_chance%}% chance to conserve ammunition.
                     (+) Reduces penalties from using heavy weaponry.
                     """;
             }
