@@ -124,7 +124,7 @@ Combination perks will usually consume their prerequisite perks, unless marked w
 ### Bindings
 
 > **Butterfingers**  
-> When taking damage, have a chance drop whatever you're holding.  
+> When taking damage, have a chance to drop whatever you're holding.  
 > Excludes the Hammer.  
 > Includes flashlights, firearms, flare guns and artifacts.  
 > Objects will only be dropped if held out. Items in pockets will not be dropped.  
