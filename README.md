@@ -36,7 +36,7 @@ This mod is still in development. Bugs run amok, as do balance issues. Here be d
 > Base chance can be altered in Config.
 
 > **Polarity Shift**  
-> \+ Hold Jump to invert gravity for a brief period.  
+> \+ Press Jump to invert gravity for a brief period.  
 > \+ Double jumps will grant additional charge.  
 > \- Fall damage is more lethal and applies while falling upwards.  
 > \- Inverted gravity drains your stamina.  
@@ -173,4 +173,4 @@ This is my first mod using BepInEx, and my first mod on the Thunderstore! While 
 - **Dark Machine** for making White Knuckle the very cool game and all the assets
 - **BepInEx** for the ability to mod the very cool game and introduce my abominations
 - **SckurgeWK**, **ProFuz** and **Lini-cuh** for being cool and getting me interested in White Knuckle in the first place and making awesome content that helps me get to sleep
-- **Kasane Teto** for banger tunes to listen to while I debug  
+- **Kasane Teto** for banger tunes to listen to while I debug

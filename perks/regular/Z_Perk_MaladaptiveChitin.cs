@@ -216,7 +216,16 @@ namespace NefariousWuckleMod.Perks.Standards
 
                 if (!info.sourceEntity.dead && info.sourceEntity.damageable)
                 {
-                    info.sourceEntity.Damage(Damageable.DamageInfo.CreateDamageInfo(1f, "chitin"));
+                    info.sourceEntity.Damage(
+                        Damageable.DamageInfo.CreateDamageInfo(
+                            info.amount
+                                * 0.5f
+                                * __instance
+                                    .GetPerk("nefariouswucklemod_maladaptivechitin_perk")
+                                    .GetStackEvaluationMultiplier(),
+                            "chitin"
+                        )
+                    );
                 }
             }
         }

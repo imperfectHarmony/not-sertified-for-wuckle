@@ -2,7 +2,18 @@
 
 ## 1.3.1
 
+### Tweaks
+
 ### Miscellaneous
+
+#### Experimental Perks
+
+> **Bleeding Edge**
+
+#### Standard Perks
+
+> **Maladaptive Chitin**  
+> \- Now reflects 50% of damage dealt as opposed to dealing flat damage (Enemies in Core were all trivialised by this perk)
 
 Updated some descriptions
 
