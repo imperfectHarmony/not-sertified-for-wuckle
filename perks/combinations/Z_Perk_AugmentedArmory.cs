@@ -27,21 +27,21 @@ namespace NefariousWuckleMod.Perks.Combinations
             if (UseAmmoAddition)
             {
                 perk.description = """
-                    (+) Gives you two magazines and a pistol.
-                    (+) Firearms are now fully automatic.  
-                    (+) {rambo_animspeed%}% faster reload speed.
-                    (+) Weapons have {rambo_chance%}% more rounds per magazine.
-                    (+) Reduces penalties from using heavy weaponry.
+                    (+)Gives you two magazines and a pistol.
+                    (+)Firearms are now fully automatic.  
+                    (+){rambo_animspeed%}% faster reload speed.
+                    (+)Weapons have {rambo_chance%}% more rounds per magazine.
+                    (+)Reduces penalties from using heavy weaponry.
                     """;
             }
             else
             {
                 perk.description = """
-                    (+) Gives you two magazines and a pistol.
-                    (+) Firearms are now fully automatic.  
-                    (+) {rambo_animspeed%}% faster reload speed.
-                    (+) Weapons have a {rambo_chance%}% chance to conserve ammunition.
-                    (+) Reduces penalties from using heavy weaponry.
+                    (+)Gives you two magazines and a pistol.
+                    (+)Firearms are now fully automatic.  
+                    (+){rambo_animspeed%}% faster reload speed.
+                    (+)Weapons have a {rambo_chance%}% chance to conserve ammunition.
+                    (+)Reduces penalties from using heavy weaponry.
                     """;
             }
 

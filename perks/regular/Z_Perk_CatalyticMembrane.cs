@@ -10,6 +10,8 @@ namespace NefariousWuckleMod.Perks.Standards
     {
         private static PerkDefinition? instance;
 
+        private const string PerkID = "nefariouswucklemod_catalyticmembrane_perk";
+
         public static PerkDefinition Create()
         {
             if (instance != null)
@@ -17,10 +19,12 @@ namespace NefariousWuckleMod.Perks.Standards
 
             Perk perk = ScriptableObject.CreateInstance<Perk>();
             perk.title = "Catalytic Membrane";
-            perk.id = "nefariouswucklemod_catalyticmembrane_perk";
+            perk.id = PerkID;
             perk.description = """
-                (+) Adds an additional stack of a random perk you own.
-                (+) Taking extra stacks of this perk will repeat the effect.
+                (+)Adds an additional stack of a random perk you own.
+                (+)Taking extra stacks of this perk will repeat the effect.
+                (+)When you gain a perk, gain a random permanent buff.
+                (-){cmembrane_stamina%}% reduced stamina.
                 """;
             perk.flavorText =
                 "WARNING: Use of synthetic P-Biology is still under experimental testing.";
@@ -30,7 +34,11 @@ namespace NefariousWuckleMod.Perks.Standards
             perk.useBuff = true;
             perk.buffMultiplier = 1f;
             perk.multiplierCurve = AnimationCurve.Constant(0f, 1f, 0f);
-            perk.modules = new List<PerkModule> { new CatalyticMembranePerkModule() };
+            perk.modules = new List<PerkModule>
+            {
+                new CatalyticMembranePerkModule(),
+                new CatalyticMembraneDescriptionModule(),
+            };
 
             perk.buff = new BuffContainer
             {
@@ -125,10 +133,10 @@ namespace NefariousWuckleMod.Perks.Standards
                 if (__instance.id != instance.Perk.id)
                     return;
 
-                FieldInfo field = typeof(Perk).GetField(
-                    "player",
-                    BindingFlags.Instance | BindingFlags.NonPublic
-                );
+                // FieldInfo field = typeof(Perk).GetField(
+                //     "player",
+                //     BindingFlags.Instance | BindingFlags.NonPublic
+                // );
 
                 // unsure if this works
                 ENT_Player? player = CL_GameManager.gMan?.localPlayer;
@@ -176,16 +184,53 @@ namespace NefariousWuckleMod.Perks.Standards
                 if (standardPerks == 1)
                 {
                     Debug.Log("[NefariousWuckleMod] [Catalytic Membrane] Spawn rate boosted");
-                    __result *= 5f;
+                    __result *= 10f;
+                }
+            }
+        }
+
+        [System.Serializable]
+        public class CatalyticMembraneDescriptionModule : PerkModule
+        {
+            public override float GetStatBuff(string key, bool total = false)
+            {
+                if (key != "cmembrane_stamina")
+                    return float.NaN;
+
+                ENT_Player player = ENT_Player.GetPlayer();
+
+                Perk? perk = player?.GetPerk("nefariouswucklemod_catalyticmembrane_perk");
+
+                float multiplier =
+                    perk == null ? 1f
+                    : total ? perk.GetStackEvaluationMultiplier()
+                    : PerkDefinition.GetProjectedStackMultiplier(perk);
+
+                switch (key)
+                {
+                    case "cmembrane_stamina":
+                        return 0.1f * multiplier;
+                    default:
+                        return float.NaN;
                 }
             }
         }
 
         public class CatalyticMembranePerkModule : PerkModule
         {
-            // private bool activated;
-
             private Perk membranePerk = null!;
+
+            private Dictionary<string, float> awardedBuffs = new();
+
+            private const string PermanentBuffID = "nefariouswucklemod_catalyticmembrane_permanent";
+            private static readonly Dictionary<string, float> RandomBuffPool = new()
+            {
+                { "addStamina", 0.05f },
+                { "addClimb", 0.05f },
+                { "addSpeed", 0.05f },
+                { "addJump", 0.05f },
+                { "addStaminaRegen", 0.05f },
+            };
 
             private ENT_Player? GetPlayer(Perk p)
             {
@@ -203,12 +248,6 @@ namespace NefariousWuckleMod.Perks.Standards
 
                 membranePerk = p;
 
-                // if (!firstTime || activated)
-                //     return;
-
-                // activated = true;
-                // ActivateInhibitor(p);
-
                 Debug.Log(
                     "[Nefarious Wuckle Mod] [Catalytic Membrane] Initialize called: " + firstTime
                 );
@@ -218,23 +257,35 @@ namespace NefariousWuckleMod.Perks.Standards
             {
                 base.AddModule(amount, firstTime);
 
+                Debug.Log(
+                    $"[Nefarious Wuckle Mod] [Catalytic Membrane] AddModule called: {amount}, {firstTime}"
+                );
+
                 if (!firstTime || amount <= 0)
                     return;
 
-                if (CatMembraneCoroutineRunner.Instance != null)
-                    CatMembraneCoroutineRunner.Instance.Run(DelayedActivation());
+                if (CatMembraneCoroutineRunner.Instance == null)
+                {
+                    Debug.LogError(
+                        "[Nefarious Wuckle Mod] [Catalytic Membrane] COROUTINE RUNNER IS NULL!"
+                    );
+                    return;
+                }
 
                 Debug.Log(
-                    "[Nefarious Wuckle Mod] [Catalytic Membrane] AddModule called: "
-                        + amount
-                        + ", "
-                        + firstTime
+                    "[Nefarious Wuckle Mod] [Catalytic Membrane] Starting duplication coroutine!"
                 );
+
+                CatMembraneCoroutineRunner.Instance.Run(DelayedActivation());
             }
 
             private IEnumerator DelayedActivation()
             {
+                Debug.Log("[Catalytic Membrane] Coroutine started!");
+
                 yield return null;
+
+                Debug.Log("[Catalytic Membrane] Coroutine resumed!");
 
                 ActivateMembrane(membranePerk);
             }
@@ -274,6 +325,141 @@ namespace NefariousWuckleMod.Perks.Standards
                     $"[Nefarious Wuckle Mod] [Catalytic Membrane] Reworked {selected.Owned.id}: "
                         + $"{selected.Owned.stackAmount} stacks"
                 );
+            }
+
+            public void GiveRandomBuff(ENT_Player player)
+            {
+                if (RandomBuffPool.Count == 0)
+                    return;
+
+                var options = RandomBuffPool.ToList();
+
+                var selected = options[UnityEngine.Random.Range(0, options.Count)];
+
+                if (awardedBuffs.ContainsKey(selected.Key))
+                    awardedBuffs[selected.Key] += selected.Value;
+                else
+                    awardedBuffs[selected.Key] = selected.Value;
+
+                UpdateMembraneBuff(player);
+
+                Debug.Log(
+                    $"[NefariousWuckleMod] [Catalytic Membrane] "
+                        + $"Awarded {selected.Key}: {selected.Value}"
+                );
+            }
+
+            private void UpdateMembraneBuff(ENT_Player player)
+            {
+                if (player.curBuffs.HasBuffContainer(PermanentBuffID))
+                    player.curBuffs.RemoveBuffContainer(PermanentBuffID);
+
+                if (awardedBuffs.Count == 0)
+                {
+                    player.curBuffs.UpdateBuffs();
+                    return;
+                }
+
+                BuffContainer container = new BuffContainer
+                {
+                    id = PermanentBuffID,
+                    loseOverTime = false,
+                    loseRate = 0f,
+                    buffTime = 1f,
+                    multiplier = 1f,
+                    loseRateEffectedByPerks = false,
+                    buffs = awardedBuffs
+                        .Select(kvp => new BuffContainer.Buff
+                        {
+                            id = kvp.Key,
+                            amount = kvp.Value,
+                            maxAmount = kvp.Value,
+                        })
+                        .ToList(),
+                };
+
+                player.AddNewBuff(container);
+                player.curBuffs.UpdateBuffs();
+            }
+
+            public override List<string> GetSaveData()
+            {
+                return awardedBuffs
+                    .Select(kvp =>
+                        $"{kvp.Key}:{kvp.Value.ToString(
+                System.Globalization.CultureInfo.InvariantCulture
+            )}"
+                    )
+                    .ToList();
+            }
+
+            public override void LoadSaveData(PerkModuleSaveInfo m)
+            {
+                awardedBuffs.Clear();
+
+                if (m?.data != null)
+                {
+                    foreach (string entry in m.data)
+                    {
+                        string[] parts = entry.Split(':');
+
+                        if (parts.Length != 2)
+                            continue;
+
+                        if (
+                            float.TryParse(
+                                parts[1],
+                                System.Globalization.NumberStyles.Float,
+                                System.Globalization.CultureInfo.InvariantCulture,
+                                out float amount
+                            )
+                        )
+                        {
+                            awardedBuffs[parts[0]] = amount;
+                        }
+                    }
+                }
+
+                if (membranePerk == null)
+                    return;
+
+                ENT_Player? player = GetPlayer(membranePerk);
+
+                if (player != null)
+                    UpdateMembraneBuff(player);
+            }
+        }
+
+        [HarmonyPatch(typeof(ENT_Player), nameof(ENT_Player.AddPerk))]
+        public static class CatalyticMembraneAddPerkPatch
+        {
+            [HarmonyPostfix]
+            public static void Postfix(
+                ENT_Player __instance,
+                Perk perk,
+                bool firstTime,
+                Perk __result
+            )
+            {
+                if (__instance == null || perk == null || __result == null)
+                    return;
+
+                if (!firstTime)
+                    return;
+
+                if (perk.id == PerkID)
+                    return;
+
+                Perk? membrane = __instance.perks.FirstOrDefault(p => p != null && p.id == PerkID);
+
+                if (membrane == null)
+                    return;
+
+                var module = membrane
+                    .modules.OfType<CatalyticMembranePerkModule>()
+                    .FirstOrDefault();
+
+                module?.GiveRandomBuff(__instance);
             }
         }
     }

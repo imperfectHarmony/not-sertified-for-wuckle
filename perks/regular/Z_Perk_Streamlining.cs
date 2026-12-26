@@ -17,8 +17,8 @@ namespace NefariousWuckleMod.Perks.Standards
             perk.title = "Streamlining";
             perk.id = "nefariouswucklemod_streamlining_perk";
             perk.description = """
-                (+) Improves air control by {streamlining_aircontrol%}%.
-                (+) {streamlining_speed%}% increased walk speed and jump height.
+                (+)Improves air control by {streamlining_aircontrol%}%.
+                (+){streamlining_speed%}% increased walk speed and jump height.
                 """;
             perk.flavorText = "The sky seems so far away, but you are confident you can reach it.";
             perk.perkType = Perk.PerkType.standard;

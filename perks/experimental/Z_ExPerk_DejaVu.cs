@@ -21,11 +21,14 @@ namespace NefariousWuckleMod.Perks.Experimentals
             perk.title = "Deja Vu";
             perk.id = "nefariouswucklemod_dejavu_experimental";
             perk.description = """
-                (+) When consuming some items, there is a {dejavu_chance%}% chance for a duplicate to be added to your inventory.
-                <color=#ED4040>(-) Inventory capacity is slightly reduced.</color>
-                <color=#ED4040>(-) Does not work on Grubs. You monster.</color>
+                (+)When consuming some items, there is a {dejavu_chance%}% chance for a duplicate to be added to your inventory.
+                <color=#ED4040>(-)Inventory capacity is slightly reduced.</color>
+                <color=#ED4040>(-)Does not work on Grubs. You monster.</color>
                 """;
-            perk.flavorText = "Side effects of ";
+            perk.flavorText = """
+                Side effects of memetic cross-contamination may include hallucinations, paranoia, delusion and/or fatal hemmorhaging. 
+                If you experience any of these symptoms, please inform your local Superstructure supervisor and seek medical attention immediately.
+                """;
             perk.perkType = Perk.PerkType.unstable;
             perk.canStack = true;
             perk.stackMax = 3;

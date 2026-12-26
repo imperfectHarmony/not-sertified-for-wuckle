@@ -18,7 +18,7 @@ namespace NefariousWuckleMod.Perks.Standards
             perk.title = "Cachexic Instinct";
             perk.id = "nefariouswucklemod_cachexicinstinct_perk";
             perk.description = """
-                (+) Buffs retain full potency until they expire.
+                (+)Buffs retain full potency until they expire.
                 """;
             perk.flavorText =
                 "Prolonging wandering ghost phase indefinitely may have adverse effects.";

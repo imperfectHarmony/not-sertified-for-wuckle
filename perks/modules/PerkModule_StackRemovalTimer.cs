@@ -8,10 +8,19 @@ namespace NefariousWuckleMod.Perks.Modules
     [Serializable]
     public class PerkModule_StackRemovalTimer : PerkModule
     {
+        public enum StackTimerDisplayType
+        {
+            minutes,
+            seconds,
+            fuzzy,
+            rough,
+            meter,
+            none,
+        }
+
         public float duration = 120f;
 
-        public PerkModule_RemovalTimer.RemovalTimerDisplayType removalTimerDisplayType =
-            PerkModule_RemovalTimer.RemovalTimerDisplayType.rough;
+        public StackTimerDisplayType removalTimerDisplayType = StackTimerDisplayType.rough;
 
         public bool playHalfTimerSound = true;
         public AudioClip? halfTimerSound;
@@ -84,6 +93,20 @@ namespace NefariousWuckleMod.Perks.Modules
 
             if (player == null)
                 return;
+
+            if (removalTimerDisplayType == StackTimerDisplayType.meter)
+            {
+                if (stackTimers.Count > 0)
+                {
+                    float remaining = stackTimers.Min();
+
+                    perk.SetBarValue(1f - Mathf.Clamp01(remaining / duration));
+                }
+                else
+                {
+                    perk.SetBarValue(1f);
+                }
+            }
 
             for (int i = stackTimers.Count - 1; i >= 0; i--)
             {
@@ -224,17 +247,17 @@ namespace NefariousWuckleMod.Perks.Modules
             foreach (float timer in stackTimers)
                 remaining = Mathf.Min(remaining, timer);
 
-            if (removalTimerDisplayType == PerkModule_RemovalTimer.RemovalTimerDisplayType.minutes)
+            if (removalTimerDisplayType == StackTimerDisplayType.minutes)
             {
                 return removalTimerPrefix + TimeSpan.FromSeconds(remaining).ToString(@"mm\:ss");
             }
 
-            if (removalTimerDisplayType == PerkModule_RemovalTimer.RemovalTimerDisplayType.seconds)
+            if (removalTimerDisplayType == StackTimerDisplayType.seconds)
             {
                 return removalTimerPrefix + Mathf.CeilToInt(remaining);
             }
 
-            if (removalTimerDisplayType == PerkModule_RemovalTimer.RemovalTimerDisplayType.fuzzy)
+            if (removalTimerDisplayType == StackTimerDisplayType.fuzzy)
             {
                 if (remaining < 10f)
                     return removalTimerPrefix + "<10";
@@ -246,7 +269,7 @@ namespace NefariousWuckleMod.Perks.Modules
                 return removalTimerPrefix + ">60";
             }
 
-            if (removalTimerDisplayType == PerkModule_RemovalTimer.RemovalTimerDisplayType.rough)
+            if (removalTimerDisplayType == StackTimerDisplayType.rough)
             {
                 if (remaining < 10f)
                     return removalTimerPrefix + "Soon";
@@ -257,6 +280,9 @@ namespace NefariousWuckleMod.Perks.Modules
 
                 return removalTimerPrefix + "A Long Time";
             }
+
+            if (removalTimerDisplayType == StackTimerDisplayType.meter)
+                return "";
 
             return "";
         }

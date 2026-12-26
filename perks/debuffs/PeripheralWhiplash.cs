@@ -12,9 +12,9 @@ namespace NefariousWuckleMod.Perks.Debuffs
     {
         private static DebuffDefinition? instance;
 
-        private static float statReduction = 0.09f;
-        private static float gravityIncrease = 0.05f;
-        private static float massSpeedMultiplier = 0.05f;
+        private static float statReduction = 0.05f;
+        private static float gravityIncrease = 0.03f;
+        private static float massSpeedMultiplier = 0.03f;
 
         public static DebuffDefinition Create()
         {
@@ -45,10 +45,10 @@ namespace NefariousWuckleMod.Perks.Debuffs
                 new WhiplashDescriptionModule(),
                 new PerkModule_StackRemovalTimer
                 {
-                    duration = 210f,
-                    removalTimerDisplayType = PerkModule_RemovalTimer
-                        .RemovalTimerDisplayType
-                        .minutes,
+                    duration = 180f,
+                    removalTimerDisplayType = PerkModule_StackRemovalTimer
+                        .StackTimerDisplayType
+                        .meter,
                     playHalfTimerSound = false,
                     playRemovalSound = true,
                 },
@@ -215,10 +215,6 @@ namespace NefariousWuckleMod.Perks.Debuffs
                     && key != "whiplash_massbuff"
                 )
                     return float.NaN;
-
-                // ENT_Player player = ENT_Player.GetPlayer();
-
-                // Perk? perk = player?.GetPerk("nefariouswucklemod_faustianbacklash_debuff");
 
                 float multiplier =
                     (

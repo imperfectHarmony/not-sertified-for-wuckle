@@ -8,14 +8,30 @@
 
 #### Experimental Perks
 
-> **Bleeding Edge**
+> **Bleeding Edge**  
+> \- Now is able to convert stamina into health
+
+> **The Brink**  
+> \- Now inflicts two stacks of Peripheral Whiplash on transmutation
 
 #### Standard Perks
+
+> **Catalytic Membrane**  
+> \- Description now correctly lists that it reduces stamina  
+> \- Now grants a random permanent buff whenever the player gains a perk  
+> \- Fixed it failing to duplicate perks
 
 > **Maladaptive Chitin**  
 > \- Now reflects 50% of damage dealt as opposed to dealing flat damage (Enemies in Core were all trivialised by this perk)
 
-Updated some descriptions
+#### Debuffs
+
+> **Peripheral Whiplash**  
+> \- Severity reduced  
+> \- Duration reduced
+
+Updated some descriptions  
+Hints will be given for Combination perks
 
 ## 1.3.0
 

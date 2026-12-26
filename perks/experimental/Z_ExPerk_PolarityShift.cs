@@ -21,12 +21,12 @@ namespace NefariousWuckleMod.Perks.Experimentals
             perk.id = "nefariouswucklemod_polarityshift_experimental";
 
             perk.description = """
-                (+) Press Jump to invert gravity.
-                (+) Double jumps grant additional charge.
-                <color=#ED4040>(-) {pshift_jump%}% reduced jump height.</color>
-                <color=#ED4040>(-) Fall damage is applied when falling upwards.</color>
-                <color=#ED4040>(-) Falling upwards drains stamina.</color>
-                <color=#ED4040>(-) No jumping while you have charge.</color>
+                (+)Press Jump to invert gravity.
+                (+)Double jumps grant additional charge.
+                <color=#ED4040>(-){pshift_jump%}% reduced jump height.</color>
+                <color=#ED4040>(-)Fall damage is applied when falling upwards.</color>
+                <color=#ED4040>(-)Falling upwards drains stamina.</color>
+                <color=#ED4040>(-)No jumping while you have charge.</color>
                 """;
 
             perk.flavorText = "Spinning, spinning...";

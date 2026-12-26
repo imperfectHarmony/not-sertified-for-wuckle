@@ -23,12 +23,12 @@ namespace NefariousWuckleMod.Perks.Standards
             perk.title = "Dividends";
             perk.id = "nefariouswucklemod_dividends_perk";
             perk.description = """
-                (+) Upon revival by disk, gain roaches equal to {dividends_percent%}% of the value of lost items.
-                (+) Refunds {dividends_percent%}% of roaches spent when purchasing items from vending machines.
-                (+) Additional stacks increase the proportion of value refunded.
+                (+)Upon revival by disk, gain roaches equal to {dividends_percent%}% of the value of lost items.
+                (+)Refunds {dividends_percent%}% of roaches spent when purchasing items from vending machines.
+                (+)Additional stacks increase the proportion of value refunded.
                 """;
             // perk.description = """
-            // (+) Additional stacks increase the proportion of value refunded.
+            // (+)Additional stacks increase the proportion of value refunded.
             // """;
             perk.flavorText = "Company insurance policies are pricey, but worth it.";
             perk.perkType = Perk.PerkType.standard;
