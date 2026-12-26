@@ -19,8 +19,8 @@
 //             perk.title = "Deja Vu";
 //             perk.id = "nefariouswucklemod_dejavu_experimental";
 //             perk.description = """
-//             (+) When consuming some items, this perk will be consumed to add a copy into your inventory.
-//             (-) Does not work on Grubs. You monster.
+//             (+)When consuming some items, this perk will be consumed to add a copy into your inventory.
+//             (-)Does not work on Grubs. You monster.
 //             """;
 //             perk.flavorText = "Overcome by memories that do not exist.";
 //             perk.perkType = Perk.PerkType.unstable;

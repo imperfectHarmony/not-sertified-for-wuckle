@@ -155,7 +155,11 @@ namespace NefariousWuckleMod
 
             PrimaryLoader.Initialize();
 
-            GameObject combinationManager = new GameObject("RamboCombinationManager");
+            GameObject membraneRunner = new GameObject("CatMembraneCoroutineRunner");
+            UnityEngine.Object.DontDestroyOnLoad(membraneRunner);
+            membraneRunner.AddComponent<CatMembraneCoroutineRunner>();
+
+            GameObject combinationManager = new GameObject("CombinationManager");
             UnityEngine.Object.DontDestroyOnLoad(combinationManager);
             combinationManager.AddComponent<CombinationManager>();
         }

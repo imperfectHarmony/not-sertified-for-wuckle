@@ -15,8 +15,8 @@
 //             perk.title = "Inhibitor";
 //             perk.id = "nefariouswucklemod_inhibitor_perk";
 //             perk.description = """
-//             (+) Removes all stacks of a random perk and adds them back with an additional stack.
-//             (-) Can only be taken once.
+//             (+)Removes all stacks of a random perk and adds them back with an additional stack.
+//             (-)Can only be taken once.
 //             """;
 //             perk.flavorText = "Must be expired.";
 //             perk.perkType = Perk.PerkType.orange;

@@ -17,10 +17,10 @@ namespace NefariousWuckleMod.Perks.Bindings
             perk.title = "Osteoporosis";
             perk.id = "nefariouswucklemod_fragility_binding";
             perk.description = """
-                (-) Reduces maximum stamina by <color=#ED4040>{osteo_max%}%</color>.
-                (-) Reduces stamina regeneration by <color=#ED4040>{osteo_regen%}%</color>.
-                (-) Reduces stamina gained from other sources by <color=#ED4040>{osteo_gain%}%</color>.
-                (-) Sprinting drains <color=#ED4040>{osteo_sprint}</color> stamina per second.
+                (-)Reduces maximum stamina by <color=#ED4040>{osteo_max%}%</color>.
+                (-)Reduces stamina regeneration by <color=#ED4040>{osteo_regen%}%</color>.
+                (-)Reduces stamina gained from other sources by <color=#ED4040>{osteo_gain%}%</color>.
+                (-)Sprinting drains <color=#ED4040>{osteo_sprint}</color> stamina per second.
                 """;
             perk.flavorText = "Get a grip.";
             perk.perkType = Perk.PerkType.binding;

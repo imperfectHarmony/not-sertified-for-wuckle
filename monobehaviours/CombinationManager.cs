@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using NefariousWuckleMod.Functions;
 using NefariousWuckleMod.Loaders;
 using NefariousWuckleMod.Perks.Combinations;
@@ -95,6 +96,61 @@ namespace NefariousWuckleMod.MonoBehaviours
                 );
 
                 Debug.Log($"[NefariousWuckleMod] [Combinations] " + $"Awarded {combo.Perk.title}!");
+            }
+        }
+
+        [HarmonyPatch(typeof(Perk), nameof(Perk.GetDescription))]
+        public static class ComboDescriptionPatch
+        {
+            [HarmonyPostfix]
+            public static void Postfix(Perk __instance, ref string __result)
+            {
+                ENT_Player? player = ENT_Player.GetPlayer();
+
+                if (player == null)
+                    return;
+
+                List<string> hints = new();
+
+                foreach (var combo in ComboPerkLoader.comboPerks)
+                {
+                    if (combo?.Perk == null)
+                        continue;
+
+                    if (player.HasPerk(combo.Perk.id))
+                        continue;
+
+                    bool isFirst = combo.FirstSlotPerks.Contains(__instance.id);
+                    bool isSecond = combo.SecondSlotPerks.Contains(__instance.id);
+
+                    if (!isFirst && !isSecond)
+                        continue;
+
+                    bool hasFirst = combo.FirstSlotPerks.Any(id => player.HasPerk(id));
+
+                    bool hasSecond = combo.SecondSlotPerks.Any(id => player.HasPerk(id));
+
+                    if (hasFirst && hasSecond)
+                        continue;
+
+                    if (!hasFirst && !hasSecond)
+                    {
+                        hints.Add(
+                            "(+)<shake a=0.01>Can synthesise into something greater.</shake>"
+                        );
+                    }
+                    else if (isFirst && hasSecond || isSecond && hasFirst)
+                    {
+                        hints.Add(
+                            $"(+)<shake a=0.01>Obtaining this perk will synthesise into {combo.Perk.GetTitle()}.</shake>"
+                        );
+                    }
+                }
+
+                if (hints.Count == 0)
+                    return;
+
+                __result += "\n\n" + string.Join("\n", hints.Distinct());
             }
         }
     }

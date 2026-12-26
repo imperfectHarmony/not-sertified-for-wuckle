@@ -20,10 +20,10 @@ namespace NefariousWuckleMod.Perks.Combinations
             perk.title = "Proprioceptive Drift";
             perk.id = "nefariouswucklemod_proprioceptivedrift_perk";
             perk.description = """
-                (+) Replaces your double jumps with an omnidirectional dash in the direction you are facing.
-                (+) Dashes will redirect ALL momentum.
-                (+) Grants a double jump.
-                (-) -15% reach.
+                (+)Replaces your double jumps with an omnidirectional dash in the direction you are facing.
+                (+)Dashes will redirect ALL momentum.
+                (+)Grants a double jump.
+                (-)-15% reach.
                 """;
 
             perk.flavorText = "";

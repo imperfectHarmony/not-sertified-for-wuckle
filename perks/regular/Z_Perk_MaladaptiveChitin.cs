@@ -17,9 +17,9 @@ namespace NefariousWuckleMod.Perks.Standards
             perk.title = "Maladaptive Chitin";
             perk.id = "nefariouswucklemod_maladaptivechitin_perk";
             perk.description = """
-                (+) +{chitin_dr%}% damage reduction.
-                (+) Health regeneration starts immediately after being hit.
-                (+) Deal retaliatory damage to entities that attack you.
+                (+)+{chitin_dr%}% damage reduction.
+                (+)Health regeneration starts immediately after being hit.
+                (+)Deal retaliatory damage to entities that attack you.
                 """;
             perk.flavorText =
                 "Your skin may buckle and break, but it will never be stripped away forever.";

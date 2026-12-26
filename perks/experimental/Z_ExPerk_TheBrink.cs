@@ -2,6 +2,7 @@ using System.Reflection;
 using DG.Tweening;
 using HarmonyLib;
 using NefariousWuckleMod.Functions;
+using NefariousWuckleMod.Patches;
 using NefariousWuckleMod.Perks.Debuffs;
 using UnityEngine;
 
@@ -66,9 +67,9 @@ namespace NefariousWuckleMod.Perks.Experimentals
             perk.title = "The Brink";
             perk.id = "nefariouswucklemod_thebrink_experimental";
             perk.description = """
-                (+) Hold Drop with each hand to reach into <color=#54FFBD><shimmer s=0.1>Periphery Delta.</shimmer></color>
-                (+) Something on the other side may answer with a gift, or a transmutation.
-                <color=#ED4040>(-) Unprotected exposure will temporarily lower all your stats.</color>
+                (+)Hold Drop with each hand to reach into <color=#54FFBD><shimmer s=0.1>Periphery Delta.</shimmer></color>
+                (+)Something on the other side may answer with a gift, or a transmutation.
+                <color=#ED4040>(-)Unprotected exposure will temporarily lower all your stats.</color>
                 """;
             perk.flavorText =
                 "Traversal between worlds is always painful the first time round. And the second, the third...";
@@ -100,6 +101,17 @@ namespace NefariousWuckleMod.Perks.Experimentals
 
             perk.tags.Add("unstable-item");
 
+            DescriptionRegistry.Register("peripheral_dosing_brink", player =>
+                player != null && player.HasPerk("nefariouswucklemod_thebrink_experimental")
+                    ? "(+)Reduces the severity of <color=#54FFBD><shimmer s=0.1>Peripheral Whiplash</shimmer></color>."
+                    : ""
+            );
+
+            DescriptionRegistry.RegisterPerkDescription("Perk_U_T3_PeripheralBinding", player =>
+                player != null && player.HasPerk("nefariouswucklemod_peripheraldosing_perk")
+                    ? "(+)Reduces the severity of <color=#54FFBD><shimmer s=0.1>Peripheral Whiplash</shimmer></color>."
+                    : ""
+            );
             instance = new ExperimentalDefinition(perk);
             return instance;
         }
@@ -270,8 +282,6 @@ namespace NefariousWuckleMod.Perks.Experimentals
 
         private class PerkModule_HoldDrop_TheBrink : PerkModule_HoldDrop
         {
-            private Perk peripheralWhiplash = PeripheralWhiplash.Create().Perk;
-
             public List<WeightedItem> possibleItems = new List<WeightedItem>();
 
             public float holdTimeRequirement = 1f;
@@ -671,8 +681,6 @@ namespace NefariousWuckleMod.Perks.Experimentals
                 hand.SetCanInteract(b: true);
                 holding[hand.id] = false;
 
-                player.AddPerk(peripheralWhiplash);
-
                 Perk? updatedBacklash = player.GetPerk(
                     "nefariouswucklemod_peripheralwhiplash_debuff"
                 );
@@ -805,6 +813,10 @@ namespace NefariousWuckleMod.Perks.Experimentals
                 ENT_Player.Hand hand
             )
             {
+                Perk peripheralWhiplash = PeripheralWhiplash.Create().Perk;
+
+                ENT_Player? player = ENT_Player.GetPlayer();
+
                 if (possibleItems == null || possibleItems.Count == 0)
                 {
                     Debug.LogWarning("[NefariousWuckleMod] [Brink] No items available!");
@@ -871,10 +883,13 @@ namespace NefariousWuckleMod.Perks.Experimentals
 
                         Debug.Log($"[Brink] Consumed prerequisite: {prerequisite.prefabName}");
                     }
+
+                    player.AddPerk(peripheralWhiplash, 2);
                 }
                 else
                 {
                     Inventory.instance.AddItemToHand(clone, hand);
+                    player.AddPerk(peripheralWhiplash);
                 }
 
                 return selectedItem;

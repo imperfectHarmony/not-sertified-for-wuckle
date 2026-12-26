@@ -20,8 +20,10 @@ namespace NefariousWuckleMod.Perks.Standards
             perk.title = "Peripheral Dosing";
             perk.id = "nefariouswucklemod_peripheraldosing_perk";
             perk.description = """
-                (+) Double jumps temporarily reduce gravity.
-                (+) Grants a double jump when first taking this perk.
+                (+)Double jumps temporarily reduce gravity.
+                (+)Grants a double jump when first taking this perk.
+
+                <custom:peripheral_dosing_brink>
                 """;
             perk.flavorText = "Microdosing on Cognitivol is not recommended.";
             perk.perkType = Perk.PerkType.delta;
@@ -85,6 +87,25 @@ namespace NefariousWuckleMod.Perks.Standards
                 PeripheralDosing.PDosingBuff(ENT_Player.GetPlayer());
 
                 return true;
+            }
+        }
+
+        public class DosingDescriptionModule : PerkModule
+        {
+            public override string GetDescriptionFromKey(string key)
+            {
+                if (key != "peripheral_dosing_brink")
+                    return "";
+
+                ENT_Player? player = ENT_Player.GetPlayer();
+
+                if (player == null)
+                    return " ";
+
+                if (!player.HasPerk("nefariouswucklemod_thebrink_experimental"))
+                    return " ";
+
+                return "(+)Reduces the severity of Peripheral Whiplash.";
             }
         }
 
