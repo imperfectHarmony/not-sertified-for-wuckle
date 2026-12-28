@@ -26,8 +26,7 @@ namespace NefariousWuckleMod.Perks.Experimentals
                 <color=#ED4040>(-)Does not work on Grubs. You monster.</color>
                 """;
             perk.flavorText = """
-                Side effects of memetic cross-contamination may include hallucinations, paranoia, delusion and/or fatal hemmorhaging. 
-                If you experience any of these symptoms, please inform your local Superstructure supervisor and seek medical attention immediately.
+                WARNING: Memetic contamination detected. Please disregard any feelings of familiarity and report to your SRA supervisor.
                 """;
             perk.perkType = Perk.PerkType.unstable;
             perk.canStack = true;
