@@ -104,7 +104,7 @@
     </Reference>
 
     <Reference Include="TrinketAndBindingFramework">
-        <HintPath>C:\Users\thebe\AppData\Roaming\com.kesomannen.gale\white-knuckle\profiles\Default\BepInEx\plugins\CiCisMods-CiCisTrinketAndBindingFramework\TrinketAndBindingFramework\TrinketAndBindingFramework.dll</HintPath>
+        <HintPath>C:\Users\thebe\Downloads\queries\wuck\NefariousWuckleMod\libs\TrinketAndBindingFramework.dll</HintPath>
         <Private>false</Private>
     </Reference>
   </ItemGroup>
