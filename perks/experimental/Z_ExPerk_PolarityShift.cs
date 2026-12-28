@@ -17,7 +17,7 @@ namespace NefariousWuckleMod.Perks.Experimentals
 
             Perk perk = ScriptableObject.CreateInstance<Perk>();
 
-            perk.title = "Gravitropic Vestibulopathy";
+            perk.title = "Polarity Shift";
             perk.id = "nefariouswucklemod_polarityshift_experimental";
 
             perk.description = """
@@ -29,8 +29,7 @@ namespace NefariousWuckleMod.Perks.Experimentals
                 <color=#ED4040>(-)No jumping while you have charge.</color>
                 """;
 
-            perk.flavorText =
-                "WARNING: Repeated gravitational inversion may cause disorientation, nausea, and an inability to distinguish falling from flying.";
+            perk.flavorText = "Spinning, spinning...";
 
             perk.perkType = Perk.PerkType.delta;
             perk.canStack = false;

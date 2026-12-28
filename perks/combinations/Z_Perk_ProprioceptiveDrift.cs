@@ -25,7 +25,8 @@ namespace NefariousWuckleMod.Perks.Combinations
                 (+)Grants a double jump.
                 (-)-15% reach.
                 """;
-            perk.flavorText = "Fly me to the moon, let me play among the stars.";
+
+            perk.flavorText = "";
             perk.perkType = Perk.PerkType.delta;
             perk.canStack = false;
             perk.stackMax = 1;

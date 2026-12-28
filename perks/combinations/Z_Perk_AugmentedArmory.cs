@@ -592,7 +592,7 @@ namespace NefariousWuckleMod.Perks.Combinations
 
                 Item item = __instance.item;
 
-                if (item.GetFirstDataStringByType(InitFlag).SequenceEqual("true"))
+                if (item.GetFirstDataStringByType(InitFlag) == "true")
                     return;
 
                 int maxAmmo = __instance.GetMaxAmmo();
