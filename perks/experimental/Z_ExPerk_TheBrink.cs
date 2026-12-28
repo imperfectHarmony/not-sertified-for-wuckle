@@ -103,13 +103,13 @@ namespace NefariousWuckleMod.Perks.Experimentals
 
             DescriptionRegistry.Register("peripheral_dosing_brink", player =>
                 player != null && player.HasPerk("nefariouswucklemod_thebrink_experimental")
-                    ? "(+)Reduces the severity of <color=#54FFBD><shimmer s=0.1>Peripheral Whiplash</shimmer></color>."
+                    ? "The Brink - Reduces the severity of <color=#54FFBD><shimmer s=0.1>Peripheral Whiplash</shimmer></color>."
                     : ""
             );
 
             DescriptionRegistry.RegisterPerkDescription("Perk_U_T3_PeripheralBinding", player =>
                 player != null && player.HasPerk("nefariouswucklemod_peripheraldosing_perk")
-                    ? "(+)Reduces the severity of <color=#54FFBD><shimmer s=0.1>Peripheral Whiplash</shimmer></color>."
+                    ? "The Brink - Reduces the severity of <color=#54FFBD><shimmer s=0.1>Peripheral Whiplash</shimmer></color>."
                     : ""
             );
             instance = new ExperimentalDefinition(perk);

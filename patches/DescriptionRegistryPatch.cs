@@ -31,6 +31,19 @@ namespace NefariousWuckleMod.Patches
         {
             return perkDescriptions.TryGetValue(perkId, out var handler) ? handler(player) : "";
         }
+
+        public static string FormatDescription(string text, bool includeColorTags = true)
+        {
+            if (includeColorTags)
+            {
+                text = text.Replace("(+)", "<color=\"grey\">+ </color>");
+                text = text.Replace("(-)", "<color=#915757>- </color>");
+            }
+
+            text = DarkMachineFunctions.ProcessText(text, repeat: true, "dm\\{(.*?)\\}");
+
+            return text.Trim();
+        }
     }
 
     [HarmonyPatch(typeof(Perk), nameof(Perk.GetDescription))]
@@ -46,14 +59,17 @@ namespace NefariousWuckleMod.Patches
             __result = placeholderRegex.Replace(__result, match =>
             {
                 string key = match.Groups[1].Value;
+                string replacement = DescriptionRegistry.Resolve(key, player);
 
-                return DescriptionRegistry.Resolve(key, player);
+                return string.IsNullOrWhiteSpace(replacement) ? "" : "\n" + replacement;
             });
 
             string extraText = DescriptionRegistry.ResolvePerkDescription(__instance.id, player);
 
-            if (!string.IsNullOrEmpty(extraText))
+            if (!string.IsNullOrWhiteSpace(extraText))
                 __result += "\n\n" + extraText;
+
+            __result = __result.Trim();
         }
     }
 }

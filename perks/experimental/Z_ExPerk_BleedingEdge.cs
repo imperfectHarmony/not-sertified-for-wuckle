@@ -22,7 +22,7 @@ namespace NefariousWuckleMod.Perks.Experimentals
             perk.description = """
                 (+){be_speed%}% increased walking and jumping speed.
                 <color=#ED4040>(+)Converts health to stamina when exhausted.</color>
-                <color=#ED4040>(+)Converts stamina to health when critically injured</color>
+                <color=#ED4040>(+)Converts stamina to health when critically injured.</color>
                 """;
             perk.flavorText = "Progress, especially at a cost.";
             perk.perkType = Perk.PerkType.unstable;
