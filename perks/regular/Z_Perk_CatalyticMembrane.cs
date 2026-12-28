@@ -18,7 +18,7 @@ namespace NefariousWuckleMod.Perks.Standards
                 return instance;
 
             Perk perk = ScriptableObject.CreateInstance<Perk>();
-            perk.title = "Catalytic Membrane";
+            perk.title = "Anabolic Tissue";
             perk.id = PerkID;
             perk.description = """
                 (+)Adds an additional stack of a random perk you own.

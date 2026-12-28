@@ -35,7 +35,7 @@ This mod is still in development. Bugs run amok, as do balance issues. Here be d
 > \- Does not work on Grubs. You monster.  
 > Base chance can be altered in Config.
 
-> **Polarity Shift**  
+> **Gravitropic Vestibulopathy**  
 > \+ Press Jump to invert gravity for a brief period.  
 > \+ Double jumps will grant additional charge.  
 > \- Fall damage is more lethal and applies while falling upwards.  
@@ -44,10 +44,10 @@ This mod is still in development. Bugs run amok, as do balance issues. Here be d
 > Mutually exclusive with Fractal Implant.  
 > Jumping is disabled while you have charge.
 
-> **The Brink**  
-> \+ Hold Drop with each hand to reach into Periphery Delta.  
-> \+ Something on the other side may answer with a gift, or a transmutation.  
-> \- Unprotected exposure will debuff you temporarily.  
+> **Interstitium**  
+> \+ Hold Drop with each hand to transpose them into into ṯ̴̂h̸̢͠ĕ̶̯ ̵̥̋p̸̗̚ę̸̈́r̷͓͘i̶̖͋p̵͙̎h̷̰͘e̷̞̽ŕ̵̫ỹ̶̲.  
+> \+ Contact may elicit minor transmutative effects.
+> \- Unprotected exposure temporarily compromises physical faculties.  
 > Mutually exclusive with Autotomous Skeleton, Autotomous Awakening and Partial Awakening... for now.  
 > Peripheral Binding and Peripheral Dosing will reduce the severity of the debuffs.
 
@@ -58,7 +58,7 @@ This mod is still in development. Bugs run amok, as do balance issues. Here be d
 > \+ Buffs retain their full potency until they expire.  
 > More likely to appear if you have Metabolic Stasis.
 
-> **Catalytic Membrane**  
+> **Anabolic Tissue**  
 > Costs 12 roaches.  
 > \+ Adds an additional stack of a random perk you own.  
 > \+ Taking additional stacks will repeat the effect.  
@@ -74,8 +74,8 @@ This mod is still in development. Bugs run amok, as do balance issues. Here be d
 > \+ Additional stacks increase the proportion of value refunded.  
 > Base chance can be altered in Config.
 
-> **Maladaptive Chitin**  
-> \+ +15% damage reduction.  
+> **Hormetic Alloreactivity**  
+> \+ +10% damage reduction.  
 > \+ Health regeneration starts immediately after being hit.  
 > \+ Deal retaliatory damage to entities that attack you.
 
@@ -86,7 +86,7 @@ This mod is still in development. Bugs run amok, as do balance issues. Here be d
 > More likely to appear if you took Peripheral Binding.
 
 > **Streamlining**  
-> \+ +40% air control.  
+> \+ +30% air control.  
 > \+ +10% walking and jumping speed.
 
 #### Combination Perks

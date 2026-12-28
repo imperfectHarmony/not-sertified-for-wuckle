@@ -24,6 +24,11 @@
 > **Maladaptive Chitin**  
 > \- Now reflects 50% of damage dealt as opposed to dealing flat damage (Enemies in Core were all trivialised by this perk)
 
+#### Standard Perks
+
+> **Augmented Armory**  
+> \- Fixed a bug where swapping a firearm between hands or dropping a firearm would reload it for free
+
 #### Debuffs
 
 > **Peripheral Whiplash**  
@@ -87,7 +92,7 @@ Most experimental perks are now properly tagged to work with the new Experimenta
 Fixed a bug where the Dedicated Perk Page did not exclude already seen perks when rerolling  
 Rewrote double jump and jump detection  
 Made it more obvious if you synthesized a combination perk  
-Combination Perks now have special coloured titles and headings
+**Combination Perks** now have special coloured titles and headings
 
 ## 1.2.8
 

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NefariousWuckleMod")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8dc7d69b577c6d87e66e63587c102fca16cace89")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f1a8fc512fa3b2407589a37ff48a02b41ed1278")]
 [assembly: System.Reflection.AssemblyProductAttribute("NefariousWuckleMod")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NefariousWuckleMod")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
