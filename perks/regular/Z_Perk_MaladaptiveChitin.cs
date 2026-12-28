@@ -14,7 +14,7 @@ namespace NefariousWuckleMod.Perks.Standards
                 return instance;
 
             Perk perk = ScriptableObject.CreateInstance<Perk>();
-            perk.title = "Hormetic Alloreactivity";
+            perk.title = "Maladaptive Chitin";
             perk.id = "nefariouswucklemod_maladaptivechitin_perk";
             perk.description = """
                 (+)+{chitin_dr%}% damage reduction.
@@ -22,7 +22,7 @@ namespace NefariousWuckleMod.Perks.Standards
                 (+)Deal retaliatory damage to entities that attack you.
                 """;
             perk.flavorText =
-                "REMINDER: Do not attempt to remove, modify, or otherwise interfere with developed tissue.";
+                "Your skin may buckle and break, but it will never be stripped away forever.";
             perk.perkType = Perk.PerkType.standard;
             perk.canStack = true;
             perk.stackMax = 3;
@@ -47,8 +47,8 @@ namespace NefariousWuckleMod.Perks.Standards
                     new BuffContainer.Buff
                     {
                         id = "damageResist",
-                        maxAmount = 0.10f,
-                        amount = 0.10f,
+                        maxAmount = 0.15f,
+                        amount = 0.15f,
                     },
                 },
             };
@@ -81,7 +81,7 @@ namespace NefariousWuckleMod.Perks.Standards
                 switch (key)
                 {
                     case "chitin_dr":
-                        return 0.10f * multiplier;
+                        return 0.15f * multiplier;
                     default:
                         return float.NaN;
                 }

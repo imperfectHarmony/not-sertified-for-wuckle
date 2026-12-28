@@ -27,8 +27,10 @@ namespace NefariousWuckleMod.Perks.Standards
                 (+)Refunds {dividends_percent%}% of roaches spent when purchasing items from vending machines.
                 (+)Additional stacks increase the proportion of value refunded.
                 """;
-            perk.flavorText =
-                "NOTICE: All losses are subject to review. Reimbursement is not guaranteed.";
+            // perk.description = """
+            // (+)Additional stacks increase the proportion of value refunded.
+            // """;
+            perk.flavorText = "Company insurance policies are pricey, but worth it.";
             perk.perkType = Perk.PerkType.standard;
             perk.canStack = true;
             perk.stackMax = 3;

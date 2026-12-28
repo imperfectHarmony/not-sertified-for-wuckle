@@ -24,8 +24,7 @@ namespace NefariousWuckleMod.Perks.Standards
                 (+)Grants a double jump when first taking this perk.
                 <custom:peripheral_dosing_brink>
                 """;
-            perk.flavorText =
-                "The SRA reminds all personnel that microdosing on Cognitivol is not recommended.";
+            perk.flavorText = "Microdosing on Cognitivol is not recommended.";
             perk.perkType = Perk.PerkType.delta;
             perk.canStack = true;
             perk.stackMax = 3;

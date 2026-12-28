@@ -20,8 +20,7 @@ namespace NefariousWuckleMod.Perks.Standards
                 (+)Improves air control by {streamlining_aircontrol%}%.
                 (+){streamlining_speed%}% increased walk speed and jump height.
                 """;
-            perk.flavorText =
-                "WARNING: Excessive aerodynamic optimization may result in uncontrollable aerial acceleration. Be mindful of low ceilings and other hazards.";
+            perk.flavorText = "The sky seems so far away, but you are confident you can reach it.";
             perk.perkType = Perk.PerkType.standard;
             perk.canStack = false;
             perk.stackMax = 1;
@@ -42,8 +41,8 @@ namespace NefariousWuckleMod.Perks.Standards
                     new BuffContainer.Buff
                     {
                         id = "addAirControl",
-                        maxAmount = 0.3f,
-                        amount = 0.3f,
+                        maxAmount = 0.4f,
+                        amount = 0.4f,
                     },
                     new BuffContainer.Buff
                     {
@@ -90,7 +89,7 @@ namespace NefariousWuckleMod.Perks.Standards
                     case "streamlining_speed":
                         return 0.1f * multiplier;
                     case "streamlining_aircontrol":
-                        return 0.3f * multiplier;
+                        return 0.4f * multiplier;
                     default:
                         return float.NaN;
                 }
