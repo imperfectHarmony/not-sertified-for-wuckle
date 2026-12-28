@@ -36,7 +36,8 @@
 > \- Duration reduced
 
 Updated some descriptions  
-Hints will be given for Combination perks
+Hints will be given for Combination perks  
+Changed a lot of names and flavour texts
 
 ## 1.3.0
 
