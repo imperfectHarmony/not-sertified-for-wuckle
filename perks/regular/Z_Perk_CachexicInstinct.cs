@@ -21,7 +21,7 @@ namespace NefariousWuckleMod.Perks.Standards
                 (+)Buffs retain full potency until they expire.
                 """;
             perk.flavorText =
-                "Prolonging wandering ghost phase indefinitely may have adverse effects.";
+                "Artificial extension of the latent phase may have adverse effects. Consult your supervisor if you feel any unusual symptoms.";
             perk.perkType = Perk.PerkType.orange;
             perk.canStack = false;
             perk.stackMax = 1;

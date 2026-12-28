@@ -64,12 +64,12 @@ namespace NefariousWuckleMod.Perks.Experimentals
                 return instance;
 
             Perk perk = ScriptableObject.CreateInstance<Perk>();
-            perk.title = "The Brink";
+            perk.title = "Interstitium";
             perk.id = "nefariouswucklemod_thebrink_experimental";
             perk.description = """
-                (+)Hold Drop with each hand to reach into <color=#54FFBD><shimmer s=0.1>Periphery Delta.</shimmer></color>
-                (+)Something on the other side may answer with a gift, or a transmutation.
-                <color=#ED4040>(-)Unprotected exposure will temporarily lower all your stats.</color>
+                (+)Hold Drop with each hand to transpose them into <color=#54FFBD><shimmer s=0.1> ṯ̴̂h̸̢͠ĕ̶̯ ̵̥̋p̸̗̚ę̸̈́r̷͓͘i̶̖͋p̵͙̎h̷̰͘e̷̞̽ŕ̵̫ỹ̶̲.</shimmer></color>
+                (+)Contact may elicit minor transmutative effects.
+                <color=#ED4040>(-)Unprotected exposure temporarily compromises physical faculties.</color>
                 """;
             perk.flavorText =
                 "Traversal between worlds is always painful the first time round. And the second, the third...";

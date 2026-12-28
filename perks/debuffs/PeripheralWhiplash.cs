@@ -22,16 +22,16 @@ namespace NefariousWuckleMod.Perks.Debuffs
                 return instance;
 
             Perk perk = ScriptableObject.CreateInstance<Perk>();
-            perk.title = "Peripheral Whiplash";
+            perk.title = "Transpositional Ischaemia";
             perk.id = "nefariouswucklemod_peripheralwhiplash_debuff";
             perk.description = """
-                Reeling from partial unprotected exposure to a periphery, your sense of time and space is ruined.
+                Abrupt transposition has left your sense of spatial orientation severely disrupted.
                 Reduces maximum stamina, climbing, walking and jumping speed by {whiplash_generaldebuff%}%.
                 Increases gravity by {whiplash_gravity%}%.
                 The Mass moves {whiplash_massbuff%}% faster.
                 """;
             perk.flavorText = """
-                Should have taken your Cognitivol.
+                The SRA reminds all personnel that Cognitivol doses are mandatory while working with peripheral spaces.
                 """;
             perk.perkType = Perk.PerkType.delta;
             perk.cost = 1;

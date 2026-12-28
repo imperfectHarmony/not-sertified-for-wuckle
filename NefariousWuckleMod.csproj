@@ -104,7 +104,7 @@
     </Reference>
 
     <Reference Include="TrinketAndBindingFramework">
-        <HintPath>C:\Users\thebe\AppData\Roaming\com.kesomannen.gale\white-knuckle\profiles\Default\BepInEx\plugins\TrinketAndBindingFramework.dll</HintPath>
+        <HintPath>C:\Users\thebe\AppData\Roaming\com.kesomannen.gale\white-knuckle\profiles\Default\BepInEx\plugins\CiCisMods-CiCisTrinketAndBindingFramework\TrinketAndBindingFramework\TrinketAndBindingFramework.dll</HintPath>
         <Private>false</Private>
     </Reference>
   </ItemGroup>
@@ -112,7 +112,7 @@
   <Target Name="CopyToGale" AfterTargets="Build">
     <Copy
         SourceFiles="$(TargetPath)"
-        DestinationFiles="C:\Users\thebe\AppData\Roaming\com.kesomannen.gale\white-knuckle\profiles\Default\BepInEx\plugins\NefariousWuckleMod\$(TargetFileName)"
+        DestinationFiles="C:\Users\thebe\AppData\Roaming\com.kesomannen.gale\white-knuckle\profiles\Default\BepInEx\plugins\imperfectHarmony-NefariousWuckleMod\$(TargetFileName)"
         SkipUnchangedFiles="true"
     />
   </Target>

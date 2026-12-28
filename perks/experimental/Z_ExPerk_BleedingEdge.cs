@@ -24,7 +24,8 @@ namespace NefariousWuckleMod.Perks.Experimentals
                 <color=#ED4040>(+)Converts health to stamina when exhausted.</color>
                 <color=#ED4040>(+)Converts stamina to health when critically injured.</color>
                 """;
-            perk.flavorText = "Progress, especially at a cost.";
+            perk.flavorText =
+                "The human body is capable of extraordinary things. Unfortunately, it was never designed to do them all at once.";
             perk.perkType = Perk.PerkType.unstable;
             perk.canStack = true;
             perk.stackMax = 3;
@@ -159,7 +160,7 @@ namespace NefariousWuckleMod.Perks.Experimentals
                     Damageable.DamageInfo.CreateDamageInfo(
                         healthCost,
                         "bleeding_edge",
-                        new List<string> { "dontkill" }
+                        new List<string> { "dontkill", "NoEffects" }
                     )
                 );
 
