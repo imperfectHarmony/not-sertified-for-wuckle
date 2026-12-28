@@ -26,8 +26,8 @@ This mod is still in development. Bugs run amok, as do balance issues. Here be d
 
 > **Bleeding Edge**  
 > \+ Increased walking and jumping speed.  
-> \+ Increased stamina regeneration below half stamina.  
-> \- Drains health to restore stamina.
+> \+ Converts health to stamina when exhausted.  
+> \+ Converts stamina to health when critically injured.
 
 > **Déjà Vu**  
 > \+ When consuming some items, there is a chance for a duplicate to be added to your inventory.  

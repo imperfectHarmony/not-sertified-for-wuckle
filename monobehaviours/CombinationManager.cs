@@ -3,6 +3,7 @@ using System.Linq;
 using HarmonyLib;
 using NefariousWuckleMod.Functions;
 using NefariousWuckleMod.Loaders;
+using NefariousWuckleMod.Patches;
 using NefariousWuckleMod.Perks.Combinations;
 using UnityEngine;
 
@@ -79,7 +80,6 @@ namespace NefariousWuckleMod.MonoBehaviours
 
                 player.AddPerk(combo.Perk);
 
-                // AudioClip? mergeSuccessClip = UtilFunctions.FindAudioClip("unstableComp_upgrade");
                 AudioClip? mergeSuccessClip = UtilFunctions.FindAudioClip("perk_loss");
 
                 if (mergeSuccessClip != null)
@@ -102,12 +102,40 @@ namespace NefariousWuckleMod.MonoBehaviours
         [HarmonyPatch(typeof(Perk), nameof(Perk.GetDescription))]
         public static class ComboDescriptionPatch
         {
+            private static Perk? FindPerk(string id)
+            {
+                ENT_Player? player = ENT_Player.GetPlayer();
+
+                Perk? ownedPerk = player?.GetPerk(id);
+
+                if (ownedPerk != null)
+                    return ownedPerk;
+
+                var vanillaDatabase = CL_AssetManager.GetFullCombinedAssetDatabase();
+
+                if (vanillaDatabase != null && vanillaDatabase.perkAssets != null)
+                {
+                    return vanillaDatabase.perkAssets.FirstOrDefault(p => p != null && p.id == id);
+                }
+
+                return Resources
+                    .FindObjectsOfTypeAll<Perk>()
+                    .FirstOrDefault(perk => perk != null && perk.id == id);
+            }
+
+            private static string GetPerkTitle(string id)
+            {
+                Perk? perk = FindPerk(id);
+
+                return perk != null ? perk.GetTitle(includeColor: true) : id;
+            }
+
             [HarmonyPostfix]
             public static void Postfix(Perk __instance, ref string __result)
             {
                 ENT_Player? player = ENT_Player.GetPlayer();
 
-                if (player == null)
+                if (player == null || __instance == null)
                     return;
 
                 List<string> hints = new();
@@ -126,23 +154,39 @@ namespace NefariousWuckleMod.MonoBehaviours
                     if (!isFirst && !isSecond)
                         continue;
 
-                    bool hasFirst = combo.FirstSlotPerks.Any(id => player.HasPerk(id));
+                    IEnumerable<string> oppositeSlot = isFirst
+                        ? combo.SecondSlotPerks
+                        : combo.FirstSlotPerks;
 
-                    bool hasSecond = combo.SecondSlotPerks.Any(id => player.HasPerk(id));
+                    List<Perk> ownedPrerequisites = oppositeSlot
+                        .Select(id => player.GetPerk(id))
+                        .Where(perk => perk != null)
+                        .ToList();
 
-                    if (hasFirst && hasSecond)
-                        continue;
-
-                    if (!hasFirst && !hasSecond)
+                    if (ownedPrerequisites.Count > 0)
                     {
-                        hints.Add(
-                            "(+)<shake a=0.01>Can synthesise into something greater.</shake>"
-                        );
+                        foreach (Perk owned in ownedPrerequisites)
+                        {
+                            hints.Add(
+                                $"<shake a=0.01><color=#808080>(+)Will combine with {owned.GetTitle(includeColor: true)} "
+                                    + $"to create {combo.Perk.GetTitle(includeColor: true)}.</color></shake>"
+                            );
+                        }
                     }
-                    else if (isFirst && hasSecond || isSecond && hasFirst)
+                    else
                     {
+                        List<string> alternatives = oppositeSlot
+                            .Select(GetPerkTitle)
+                            .Distinct()
+                            .ToList();
+
+                        if (alternatives.Count == 0)
+                            continue;
+
                         hints.Add(
-                            $"(+)<shake a=0.01>Obtaining this perk will synthesise into {combo.Perk.GetTitle()}.</shake>"
+                            "<shake a=0.01><color=#808080>(+)Can combine with: "
+                                + string.Join(", ", alternatives)
+                                + ".</color></shake>"
                         );
                     }
                 }
@@ -150,7 +194,11 @@ namespace NefariousWuckleMod.MonoBehaviours
                 if (hints.Count == 0)
                     return;
 
-                __result += "\n\n" + string.Join("\n", hints.Distinct());
+                string formattedHints = DescriptionRegistry.FormatDescription(
+                    string.Join("\n", hints.Distinct())
+                );
+
+                __result += "\n\n" + formattedHints;
             }
         }
     }
