@@ -24,7 +24,7 @@
 > **Maladaptive Chitin**  
 > \- Now reflects 50% of damage dealt as opposed to dealing flat damage (Enemies in Core were all trivialised by this perk)
 
-#### Standard Perks
+#### Combination Perks
 
 > **Augmented Armory**  
 > \- Fixed a bug where swapping a firearm between hands or dropping a firearm would reload it for free
